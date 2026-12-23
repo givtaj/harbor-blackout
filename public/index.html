@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor Blackout</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/client.js"></script>
+</head>
+<body>
+  <div id="seascape" aria-hidden="true"><canvas id="rain"></canvas></div>
+  <header>
+    <div class="brand"><img src="/mark.svg" width="38" height="38" alt="">
+      <span id="brandName">Puerto Bruma</span>
+    </div>
+    <div class="tools">
+      <button class="tool" data-do="guide" title="How to play" aria-label="How to play"><i data-icon="book"></i><span>How to play</span></button>
+      <button class="tool square" data-do="audio" aria-label="Sound" aria-pressed="false" title="Turn sound on"><i data-icon="mute"></i></button>
+    </div>
+  </header>
+  <main>
+    <section id="home" hidden>
+      <div class="menu">
+        <h1><img src="/title.svg" alt="Harbor Blackout"></h1>
+        <div class="facts">
+          <span><i data-icon="people"></i>3–6 players</span><b></b>
+          <span><i data-icon="timer"></i>1:45</span><b></b>
+          <span><i data-icon="spy"></i>1 saboteur</span>
+        </div>
+        <p>Restore the harbor. Launch the ferry.<br>Someone on your crew wants you to fail.</p>
+        <div class="choices">
+          <button data-do="create" class="primary"><i data-icon="plus"></i>Create room<i data-icon="arrow"></i></button>
+          <button data-do="join" class="secondary"><i data-icon="enter"></i>Join room<i data-icon="arrow"></i></button>
+          <button data-do="solo" class="quiet"><i data-icon="bot"></i>Practice with bots</button>
+        </div>
+      </div>
+    </section>
+    <section id="room" hidden>
+      <div class="sheet">
+        <small class="eyebrow" id="roomLabel"></small>
+        <h2 id="roomTitle"></h2>
+        <p id="roomText"></p>
+        <button data-do="copy" id="roomCode" class="code" title="Copy room code"><small>Room code</small><strong></strong><i data-icon="copy"></i></button>
+        <div id="seats"></div>
+        <div id="lobbyActions">
+          <button data-do="bot" class="secondary"><i data-icon="bot"></i>Add bot</button>
+          <button data-do="start" class="primary"><i data-icon="play"></i>Start round</button>
+          <button data-do="restart" class="primary"><i data-icon="again"></i>Back to lobby</button>
+        </div>
+        <button data-do="leave" class="quiet"><i data-icon="exit"></i>Leave room</button>
+      </div>
+    </section>
+    <section id="match" hidden>
+      <div class="status">
+        <div class="role"><i id="roleIcon"></i><div><small>Your role</small><strong id="role"></strong></div></div>
+        <div id="mission"></div>
+        <div class="clock"><i data-icon="storm"></i><div><small>Storm in</small><strong id="time">1:45</strong></div></div>
+      </div>
+      <div class="playarea">
+        <div class="mapFrame">
+          <div class="map">
+            <img src="/chart.svg" class="chart" alt="Harbor map" width="1000" height="700">
+            <svg id="route" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true" hidden>
+              <path/><circle r="9" />
+            </svg>
+            <div id="points" role="group" aria-label="Travel destinations"></div>
+          </div>
+          <div class="mapFooter"><small id="round"></small><small id="travel"><i data-icon="pin"></i> Select a destination · 3s</small></div>
+        </div>
+        <div class="controls">
+          <div class="actions pane">
+            <div class="where"><h3 id="here"></h3><span id="pack"></span></div>
+            <p id="hint"></p>
+            <div class="work">
+              <button id="primaryAction" class="primary"></button>
+              <button data-do="sabotage" class="danger" hidden></button>
+            </div>
+          </div>
+          <div class="signals pane">
+            <div class="subhead"><small><i data-icon="radio"></i>Radio</small><small id="radioTimer"></small></div>
+            <div class="pings">
+              <button data-ping="help">Help</button>
+              <button data-ping="suspect">Suspicious</button>
+              <button data-ping="ready">Ready</button>
+            </div>
+          </div>
+          <div class="audit pane">
+            <div class="subhead"><small>Harbor log</small><span class="live" id="online">Live</span></div>
+            <ol id="log" aria-live="polite"></ol>
+          </div>
+        </div>
+      </div>
+      <div id="crew" aria-label="Player positions"></div>
+      <button class="quiet" data-do="leave" id="exitPractice" hidden>Exit practice</button>
+    </section>
+    <p id="loading" role="status">Connecting to harbor…</p>
+  </main>
+  <footer>
+    <span class="live">Local multiplayer</span>
+    <span class="coords"><i data-icon="compass"></i>41°21′ N &nbsp; 02°10′ E</span>
+  </footer>
+  <dialog id="entry">
+    <button class="square tool close" aria-label="Close" data-do="close"><i data-icon="close"></i></button>
+    <small class="eyebrow">Puerto Bruma</small>
+    <h2></h2>
+    <form>
+      <label>Player name<input name="name" autocomplete="off" placeholder="Your callsign" required maxlength="16" spellcheck="false"></label>
+      <label id="codeLabel">Room code<input name="code" autocomplete="off" autocapitalize="characters" placeholder="5 characters" maxlength="5" spellcheck="false"></label>
+      <p class="error" role="alert"></p>
+      <button class="primary" type="submit"></button>
+    </form>
+  </dialog>
+  <dialog id="guide">
+    <button class="square tool close" aria-label="Close" data-do="close"><i data-icon="close"></i></button>
+    <small class="eyebrow">Field guide</small>
+    <h2>How to play</h2>
+    <p>The storm closes the port in <strong>105 seconds</strong>. One player secretly works against the crew. Check your role when the round begins.</p>
+    <div class="lesson"><i data-icon="cell"></i><div><h3>Load at the depot</h3>Take two cells. Tap any map label to travel in 3 seconds. Loading and repairs take 2 seconds each.</div></div>
+    <div class="lesson"><i data-icon="shield"></i><div><h3>Repair in pairs</h3>Each cell restores one bar at the beacon, relay or lock. Follow another player's repair within 10 seconds to shield that system for 15 seconds.</div></div>
+    <div class="lesson"><i data-icon="boat"></i><div><h3>Launch together</h3>With all three systems full, get two players to the ferry. One taps Launch to win for the crew.</div></div>
+    <div class="lesson traitor"><i data-icon="spy"></i><div><h3>Saboteur</h3>Run out the clock. Spend a cell at an unshielded system to erase up to two bars every 20 seconds. The log shows recent visitor counts. Use the radio to call for help or bluff.</div></div>
+    <p class="keyboard">Keys 1–5 travel · Space acts · X sabotages</p>
+    <button data-do="close" class="primary">Got it</button>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>
