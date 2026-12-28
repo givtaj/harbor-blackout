@@ -124,6 +124,17 @@ h1 img { display: block; width: 100%; margin-left: -.3vw; filter: drop-shadow(0 
 .facts svg { color: var(--gold); width: 1.28em; height: 1.28em }
 .menu p { margin: clamp(18px, 3.1vh, 32px) 0 clamp(22px, 4.2vh, 42px); font-size: clamp(1rem, 1.33vw, 1.4rem); line-height: 1.5; color: #dce7ec; text-shadow: 0 2px 6px #0009 }
 .choices { display: flex; flex-direction: column; width: min(89%, 422px); gap: .8rem }
+.crossing {
+  display: flex; align-items: center; gap: .85rem; min-height: 52px;
+  padding: 0 1rem; text-decoration: none; font-weight: 700;
+  background: #0c303df0; border: 1px solid #5ae3d594; color: var(--pale); border-radius: 6px;
+}
+.crossing span { font-size: .79rem; margin-left: auto; font-weight: 600 }
+.crossing span, .crossing svg { color: var(--sea) }
+.crossing:hover { background: #124655 }
+.crossing.classic { border: 0; min-height: 28px; padding-block: .25rem; font-size: .91rem; font-weight: 500; background: transparent }
+.crossing.classic:hover { text-decoration: underline }
+@media (max-width: 380px) { .crossing { font-size: .9rem; gap: .5rem; padding-inline: .7rem } }
 .choices .primary, .choices .secondary { min-height: clamp(54px, 6.9vh, 68px); font-size: 1.32rem; justify-content: flex-start; gap: 1rem; padding: 0 1.45rem }
 .choices svg { width: 1.4rem; height: 1.4rem; stroke-width: 2 }
 .choices button:not(.quiet) svg:last-child { margin-left: auto; transition: translate .15s }

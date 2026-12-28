@@ -1,30 +1,23 @@
 // End-to-end play through the real UI. No client-side role overrides.
-import { chromium } from 'playwright-core'
-import { existsSync, mkdirSync } from 'node:fs'
+import { launchLocalBrowser } from './local-browser.mjs'
 import { resolve } from 'node:path'
 import { once } from 'node:events'
 import assert from 'node:assert/strict'
 import { gameServer } from '../server.mjs'
+import { playCrossing } from './crossing.browser.mjs'
+import { playHarbor } from './harbor.browser.mjs'
+import { playNightWatch } from './night.browser.mjs'
 
 const output = resolve('output/playwright')
-mkdirSync(output, { recursive: true })
-process.env.TMPDIR = output
-const executablePath = [
-  process.env.CHROME_PATH,
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
-  'C:/Program Files/Google/Chrome/Application/chrome.exe'
-].find(path => path && existsSync(path))
-assert(executablePath, 'Set CHROME_PATH to an installed Chrome or Chromium executable.')
 let adjustment = 0
-const server = process.env.HARBOR_URL ? null : gameServer(() => Date.now() + adjustment)
+const server = process.env.HARBOR_URL ? null : gameServer(() => Date.now() + adjustment,()=>0)
 if (server) {
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
 }
 const url = process.env.HARBOR_URL || 'http://127.0.0.1:' + server.address().port
 assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/?$/)
-const browser = await chromium.launch({ executablePath, headless: true })
+const browser = await launchLocalBrowser(output)
 const errors = []
 const captures = new Map()
 const screenshot = (page, file) => page.screenshot({ path: output + '/' + file + '.png', fullPage: true })
@@ -48,7 +41,7 @@ async function client(width, height) {
   page.on('pageerror', e => errors.push(e.message))
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
   page.on('response', async res => {
-    if (!res.ok() || !res.url().includes('/api/')) return
+    if (!res.ok() || !res.url().includes('/api/') || /\/api\/(crossing|harbor|watch)$/.test(res.url())) return
     const snapshot = await res.json().catch(() => null)
     if (snapshot?.phase === 'playing') {
       captures.set(page, snapshot)
@@ -190,11 +183,18 @@ try {
   await screenshot(host, 'smallest')
   await act(host, 'leave')
   await visible(host, '#home')
+  await host.setViewportSize({ width: 1440, height: 900 })
+  await playCrossing({ page:host, phone:await client(390,844), screenshot,
+    advance: server ? ms => { adjustment += ms } : null })
+  await playHarbor({ page:host, phone:await client(390,844), screenshot,url,
+    advance: server ? ms => { adjustment += ms } : null })
+  await playNightWatch({host,guest:await client(390,844),screenshot,url,
+    advance: server ? ms => { adjustment += ms } : null })
   assert.deepEqual(errors, [])
   console.log('Practice, keyboard, touch and six seats passed. No page errors or console errors.')
 } catch (error) {
   console.error('Browser errors:', errors)
-  await Promise.all(browser.contexts().map((c, i) => screenshot(c.pages()[0], 'failure-' + i).catch(() => {})))
+  await Promise.all(browser.contexts().flatMap(c => c.pages()).map((p, i) => screenshot(p, 'failure-' + i).catch(() => {})))
   throw error
 } finally {
   await browser.close()

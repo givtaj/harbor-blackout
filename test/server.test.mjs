@@ -225,3 +225,169 @@ test('request limits apply to one session and reset with the server clock', asyn
   advance(1_000)
   assert.equal((await a.state()).code, code)
 })
+
+test('crossing sessions stay separate from each other and multiplayer rooms, including on refresh', async t => {
+  const { post, client, advance } = await service(t)
+  const a = client(), b = client()
+  const room = await a.send('create', { name: 'Rosa' })
+  const ready = await a.send('crossing')
+  assert.equal(ready.phase, 'ready')
+  assert.equal(ready.seq, 0)
+  assert.deepEqual(await b.send('crossing'), ready)
+  await b.send('state', {}, 401)
+
+  const [x, y] = ready.lens
+  await a.send('crossing', { seq: 1, input: { type: 'go', x, y } })
+  advance(3_000)
+  const refreshed = await post('crossing', a.token, {})
+  assert.equal(refreshed.seq, 1)
+  assert.equal(refreshed.carrying, true)
+  assert.equal(refreshed.remaining, ready.remaining - 3_000)
+  assert.deepEqual(await b.send('crossing'), ready)
+  assert.deepEqual(await a.state(), { ...room, now: room.now + 3_000 })
+  for (const view of [ready, refreshed]) {
+    assert.deepEqual(Object.keys(view).sort(), [
+      'phase', 'remaining', 'indoors', 'carrying', 'signaled', 'x', 'y', 'dx', 'dy',
+      'speed', 'stride', 'lens', 'beam', 'tracking', 'focused', 'lit', 'exposed',
+      'wood', 'wave', 'timeToWave', 'stunned', 'losses', 'objective', 'nearby',
+      'destination', 'event', 'eventAt', 'seq'
+    ].sort())
+    for (const secret of [a.token, b.token, room.code, room.me.id]) {
+      assert.ok(!JSON.stringify(view).includes(secret))
+    }
+  }
+  advance(30 * 60_000 + 1)
+  await a.send('crossing', { seq: 2, input: { type: 'sync' } }, 401)
+  assert.deepEqual(await a.send('crossing'), ready)
+})
+
+test('crossing moves on server time and delayed retries cannot revive a released key', async t => {
+  const { client, advance } = await service(t)
+  const player = client()
+  const ready = await player.send('crossing')
+  const left = { seq: 1, input: { type: 'move', x: -1, y: 0, run: false } }
+  const move = () => player.send('crossing', left)
+  const [first, retry] = await Promise.all([move(), move()])
+  assert.deepEqual(first, retry)
+  assert.equal(first.seq, 1)
+  assert.equal(first.x, ready.x)
+  advance(160)
+  const moving = await player.send('crossing')
+  assert.ok(moving.x < ready.x)
+  assert.equal(moving.y, ready.y)
+  assert.equal(moving.remaining, ready.remaining - 160)
+  await player.send('crossing', { seq: 3, input: { type: 'restart' } }, 409)
+  const stop = await player.send('crossing', { seq: 2, input: { ...left.input, x: 0 } })
+  assert.equal(stop.seq, 2)
+  assert.deepEqual(await move(), stop)
+  advance(160)
+  const refreshed = await player.send('crossing')
+  assert.equal(refreshed.x, moving.x)
+  assert.equal(refreshed.speed, 0)
+  assert.equal(refreshed.remaining, ready.remaining - 320)
+})
+
+test('crossing rejects malformed or spoofed commands without consuming a sequence number', async t => {
+  const { post, client } = await service(t)
+  const player = client()
+  const command = { seq: 1, input: { type: 'call' } }
+  await post('crossing', null, {}, 401)
+  await player.send('crossing', command, 401)
+  const ready = await player.send('crossing')
+  for (const body of [
+    { seq: 1 }, { ...command, seq: 0 }, { ...command, seq: 1.5 },
+    { ...command, token: randomUUID() }, { ...command, now: 0 },
+    { seq: 1, input: [] }, { seq: 1, input: null },
+    { seq: 1, input: { type: 'win' } },
+    { seq: 1, input: { type: 'use', playerId: 'keeper' } },
+    { seq: 1, input: { type: 'sync', phase: 'won' } },
+    { seq: 1, input: { type: 'call', signaled: true } },
+    { seq: 1, input: { type: 'go', x: -1, y: 200 } },
+    { seq: 1, input: { type: 'move', x: 8, y: 0, run: false } },
+    { seq: 1, input: { type: 'move', x: 1, y: 0, run: 'false' } }
+  ]) await player.send('crossing', body, 400)
+  assert.deepEqual(await player.send('crossing'), ready)
+  assert.equal((await player.send('crossing', command)).seq, 1)
+})
+
+test('3D exploration is private to the tab, sequenced on the server and isolated from the painted game', async t => {
+  const {post,client,advance,origin}=await service(t)
+  const a=client(), b=client()
+  const room=await a.send('create',{name:'Rosa'})
+  const start=await a.send('harbor')
+  assert.deepEqual(await b.send('harbor'),start)
+  assert.equal((await a.send('crossing')).phase,'ready')
+  const seek={seq:1,input:{type:'seek'}}
+  await post('harbor',null,{},401)
+  await post('harbor',randomUUID(),seek,401)
+  await a.send('harbor',{...seek,token:b.token},400)
+  await a.send('harbor',{...seek,input:{type:'go',x:10,z:0,y:8}},400)
+  await a.send('harbor',{...seek,input:{type:'use',signaled:true}},400)
+  await a.send('harbor',{...seek,seq:4},409)
+  const [one,retry]=await Promise.all([a.send('harbor',seek),a.send('harbor',seek)])
+  assert.deepEqual(one,retry)
+  assert.equal(one.seq,1)
+  assert.equal(one.carrying,false)
+  advance(2000)
+  const refresh=await a.send('harbor')
+  assert.equal(refresh.phase,'playing')
+  assert.equal(refresh.carrying,true)
+  assert.deepEqual(await a.send('harbor',seek),refresh)
+  const other=await b.send('harbor')
+  assert.equal(other.phase,'roam')
+  assert.equal(other.x,start.x)
+  assert.equal((await a.send('crossing')).phase,'ready')
+  assert.equal((await a.state()).code,room.code)
+  for(const name of ['last','time','until','path','dir','intent','seqToken','room','beforePause','waveStart']) {
+    assert.ok(!Object.hasOwn(refresh,name))
+  }
+  for(const secret of [a.token,b.token,room.code,room.me.id]) assert.ok(!JSON.stringify(refresh).includes(secret))
+  for (const asset of ['/harbor','/harbor/','/harbor/renderer.js','/harbor/terrain.js','/harbor/materials.png',
+    '/harbor/watch.js','/harbor/gear.js']) {
+    const response=await fetch(origin+asset)
+    assert.equal(response.status,200)
+    assert.match(response.headers.get('content-security-policy'),/default-src 'self'/)
+    await response.body.cancel()
+  }
+  assert.equal((await fetch(origin+'/harbor/engine.mjs')).status,404)
+  advance(30*60000+1)
+  await a.send('harbor',{seq:2,input:{type:'sync'}},401)
+  assert.deepEqual(await a.send('harbor'),start)
+})
+
+test('crew calls and repairs are private, sequenced and timed by the 3D service',async t=>{
+  const {client,advance,origin}=await service(t)
+  const a=client(), b=client()
+  await Promise.all([a.send('harbor'),b.send('harbor')])
+  const request=(seq,input)=>a.send('harbor',{seq,input})
+  const job={type:'join',job:'gate'}
+  for (const input of [{type:'join'},{...job,bot:'Inés'},{...job,job:'inland'},
+    {type:'work',progress:1},{type:'work',time:4500},{type:'release',seq:7},{type:'complete'}]) {
+    await a.send('harbor',{seq:1,input},400)
+  }
+  const joined=await request(1,job)
+  assert.equal(joined.joined,'gate')
+  assert.equal(joined.crew.length,3)
+  assert.deepEqual(await request(1,{type:'leave'}),joined)
+  advance(6000)
+  const prepared=await request(2,{type:'work'})
+  assert.ok(prepared.gripping && prepared.inPosition)
+  assert.equal(prepared.crew[0].progress,0)
+  advance(250)
+  const working=await request(3,{type:'work'})
+  assert.ok(working.crew[0].progress>0 && working.crew[0].progress<.1)
+  advance(5000)
+  const refresh=await a.send('harbor')
+  assert.equal(refresh.gripping,false)
+  assert.ok(refresh.crew[0].progress<.25)
+  assert.deepEqual(await request(3,{type:'work'}),refresh)
+  const other=await b.send('harbor')
+  assert.equal(other.joined,null)
+  assert.equal(other.crew[0].progress,0)
+  for (const mate of refresh.crew) {
+    assert.deepEqual(Object.keys(mate).sort(),[
+      'activity','cargo','dx','dz','job','name','prepared','progress','speed','stride','x','y','z'
+    ])
+  }
+  assert.equal((await fetch(origin+'/harbor/crew.mjs')).status,404)
+})

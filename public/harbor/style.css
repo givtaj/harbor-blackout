@@ -1,0 +1,215 @@
+#needle { transform-origin: 12px 12px; color: var(--gold); fill: #ffcd8b33 }
+#harbor { cursor: default }
+#harbor:active { cursor: grabbing }
+#keys.used,#touch.used { opacity: 0; transition: opacity .65s 8s }
+#stick {
+  position: absolute; transform: translate(-50%,-50%); background: #09223968;
+  border: 1px solid #fff9ee80; display: grid; place-items: center;
+  border-radius: 50%; width: 106px; height: 106px; pointer-events: none;
+}
+#stick span {
+  width: 39px; height: 39px; border-radius: 50%; background: #fff3dacc;
+  box-shadow: 0 1px 5px #06142688;
+}
+#boot { text-align: center; padding: 2em }
+#boot a { display: block; margin-top: 18px; font-size: 19px }
+#marker span { width: 16px; height: 16px }
+#marker.edge span { width: 14px; height: 14px }
+#marker.edge span::before { display: none }
+#feedback { z-index: 1 }
+@media (max-width: 760px) {
+  #storm:not([hidden]) ~ #reset { display: none }
+  nav button,#storm { width: 36px; height: 36px }
+  #storm { width: auto }
+  #objective { max-width: 47vw }
+  #guide { font-size: 13px; gap: 7px }
+  #menu { padding: 18px }
+  #menu p { font-size: 14px }
+  #menu #guide { display: none }
+  #menu button { min-height: 44px }
+  #touch { font-size: 12px }
+}
+@media (max-width: 360px) {
+  header { gap: 4px; padding-inline: 9px }
+  #touch { font-size: 11px }
+}
+
+/* Keep the job invitation with the place name. Only a nearby handwheel
+   adds another control to the bottom of the view. */
+#join {
+  --mate: #7ce0cb;
+  pointer-events: auto; margin-top: 6px; min-height: 38px; gap: 8px; padding: 5px 13px 5px 6px;
+  font-size: 13px; border: 1px solid #e8ffe541; border-radius: 6px;
+  background: #041828ce; text-shadow: 0 1px 5px #0009;
+  box-shadow: 0 2px 8px #0002;
+}
+#join kbd { color: var(--mate); padding: 3px 6px; border-color: #dcfff861 }
+#join b { font-weight: 650; color: var(--mate) }
+#join span::before { content: '·'; margin-right: 8px }
+#join:hover,#worksite:hover svg,.mate:not(:disabled):hover span { background: #18374e }
+#crew { pointer-events: none; position: absolute; inset: 0; overflow: hidden }
+.mate,#worksite,#marker { touch-action: none }
+.mate,#worksite { position: absolute; left: 0; top: 0; height: 44px; will-change: transform }
+.mate {
+  font-size: 13px; font-weight: 650; letter-spacing: .015em; color: #fffaf0;
+  text-shadow: 0 1px 3px #000; border: 0; width: 76px;
+}
+.mate:not(:disabled) { pointer-events: auto }
+.mate span {
+  white-space: nowrap;
+  display: flex; align-items: center; gap: 5px; background: #041627c9;
+  border-radius: 12px; padding: 3px 9px 4px; box-shadow: 0 1px 6px #0003;
+}
+.mate span::before { content: ""; width: 7px; height: 7px; background: var(--mate); border-radius: 50% }
+.mate:disabled { pointer-events: none }
+.mate.paired span { box-shadow: 0 0 0 1px var(--mate) }
+#worksite { width: 44px; color: var(--mate) }
+#worksite svg {
+  background: #082638e6; border: 1px solid currentColor; border-radius: 50%;
+  box-shadow: 0 1px 6px #0008; height: 29px; width: 29px; padding: 3px;
+}
+#work { isolation: isolate; overflow: hidden; position: relative; touch-action: none; min-width: 183px }
+#work i { position: absolute; inset: 0; z-index: -1; transform-origin: left; background: #19776e; transition: transform 70ms linear }
+#work b,#work kbd { pointer-events: none }
+#actions #work.holding { border-color: #94f5dc }
+#actions #work.holding kbd { border-color: #cdfbe3; color: #fff }
+#repairs { color: var(--gold) }
+#menu #instructions p { margin: 11px 0 }
+@media (max-width:680px), (pointer:coarse) {
+  #join { min-height: 40px; padding-inline: 10px; font-size: 12px; margin-top: 2px; gap: 5px }
+  #join kbd { display: none }
+  #join span::before { margin-right: 5px }
+  .mate { font-size: 12px }
+  #actions #work { min-height: 52px }
+}
+@media (max-height:490px) {
+  #join { margin-top: 1px; min-height: 32px }
+  #feedback { bottom: 69px }
+}
+
+
+/* Night watch. The briefing leaves the quay visible behind the invite. */
+.boarding #shade { background: #0c2532 url("/harbor.svg") 74% center/cover no-repeat }
+.boarding header,.boarding #keys,.boarding #touch { visibility:hidden }
+.night #outage { z-index:2 }
+.nightPanel {
+  width: min(94vw,448px);
+  max-height: 94dvh;
+  background: linear-gradient(150deg,#143346f7 0%,#091d2dfc 65%);
+  border: 1px solid #b1dbd24d;
+  border-top: 3px solid #ffcc80;
+  padding: clamp(18px,3.8vh,30px);
+  box-shadow: 0 18px 80px #0108119c;
+}
+.nightPanel::backdrop { background: #04101962; backdrop-filter: blur(2px) }
+.nightPanel small { color:#ffd18d; margin-bottom:8px; gap:9px; font-size:10px; letter-spacing:.18em }
+.nightPanel small span { color: #699995 }
+.nightPanel h2 { font-size:clamp(34px,5vh,44px); font-weight:normal; letter-spacing:-.03em }
+#watchTitle:focus,#logTitle:focus { outline:none }
+.nightPanel h3 { margin:18px 0 6px; font:22px Georgia,serif }
+.nightPanel p { font-size:14px; margin:9px 0 14px; line-height:1.45; color:#d5e0e5 }
+.nightPanel .fine { margin:13px 0 0; color:#acc4d0; font-size:13px }
+.nightPanel .problem { color:#ffb5a2; margin-bottom:0 }
+.nightPanel button { min-height:43px; font-size:14px }
+.nightPanel button:hover { background:#214356 }
+.nightPanel .start { background:#ffd28a; color:#182735; border:0; margin-top:15px; font-size:15px; height:46px }
+.nightPanel .start:hover { background:#ffe0a6 }
+.nightPanel input {
+  display:block; font:inherit; font-size:16px; width:100%; min-width:0; color:#fff9ed;
+  border-radius:6px; border:1px solid #b4cbc244; background:#05152090;
+  padding:9px 10px; margin-top:6px; user-select:text; -webkit-user-select:text;
+}
+.nightPanel input:focus { outline:2px solid #ffd28b; outline-offset:1px }
+#enlist label,.seats { display:block; font-size:12px; font-weight:600; color:#a3c3cf; margin-top:13px }
+#enlist input[name="code"] { text-transform:uppercase; letter-spacing:.14em }
+#enlist input::placeholder { color:#bcd3de9e; text-transform:none; letter-spacing:.02em }
+.seats { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:16px }
+.seats div { align-self:center }
+.seats label::before,.seats div::before,#suspects b {
+  content:""; display:inline-block; width:9px; height:9px; background:#ffbe47; border-radius:50%; margin-right:6px;
+}
+.seats div::before,.seats.guest label::before { background:#c7a1ff }
+.seats.guest div::before { background:#ffbe47 }
+.seats b { display:block; font-size:16px; color:#fff7e2; line-height:40px; margin-top:6px; overflow:hidden; text-overflow:ellipsis }
+#invitation {
+  margin-top:15px; padding:14px 0; border-block:1px solid #adcaca33; display:flex;
+  align-items:center; gap:16px;
+}
+#invitation canvas { width:148px; height:148px; background:#fff; border-radius:7px; image-rendering:pixelated }
+#invitation div { flex:1; min-width:0; font-size:14px }
+#invitation p { margin:4px 0; line-height:1.35; font-size:12px; color:#bacfd8 }
+#roomKey { display:block; color:#ffda99; letter-spacing:.115em; font-size:21px; margin:6px 0 3px }
+#roomURL { margin:0; width:100%; border:0; padding:0; font-size:12px; background:none; color:#e4f0ed }
+#copyInvite { margin:5px 0 0; font-size:13px; font-weight:600; border:0; min-height:27px; color:#8ee9dc; justify-content:start; text-decoration:underline; text-underline-offset:4px }
+#localJoin { margin:14px 0 0 }
+#waiting { color:#ffe2af; margin-top:18px }
+#book { position:relative }
+#book span { position:absolute; background:#ffc36f; width:10px; height:10px; border-radius:50%; top:1px; right:1px; border:1px solid #493923 }
+#outage {
+  margin-top:8px; display:flex; background:#361719f0; color:#ffd7bf; padding:7px 10px;
+  pointer-events:auto; border:1px solid #ff906c98; border-radius:6px; font-size:13px;
+  font-weight:650; gap:8px; min-height:38px; box-shadow:0 3px 7px #1c040440;
+}
+#outage:hover { background:#582c27 }
+#marker.cut span { border-color:#ff8266; background:#381114; box-shadow:0 0 17px #e14a28 }
+#marker.cut span::before { background:#ffbf91 }
+#companion {
+  --coat:#dcc0ff; font-size:13px; gap:7px; border-radius:18px; border:1px solid #d5d5fc42;
+  background:#061624dd; position:absolute; right:clamp(16px,3vw,60px); top:max(98px,calc(3.8vh + 55px));
+  min-height:36px; padding:6px 12px; box-shadow:0 2px 6px #05131e22;
+}
+#companion:not(:disabled):hover { background:#163249 }
+#companion svg { width:16px; height:16px; color:var(--coat); fill:currentColor; stroke-width:1 }
+#companion b { color:var(--coat); max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#companion span { color:#d2dde8 }
+#companion:disabled { opacity:.77; cursor:default }
+#companion:disabled svg { display:none }
+#incidents { padding:0; font-size:14px; list-style:none; max-height:22dvh; overflow-y:auto; margin:0 }
+#incidents li { display:flex; color:#c4e3df; padding:8px 0; line-height:1.35; border-bottom:1px solid #e2efe51c }
+#incidents li.cut { color:#ffb99b }
+#incidents time { font-variant-numeric:tabular-nums; min-width:50px; color:#9cb0be; font-size:12px; margin-top:2px }
+#choice { margin:6px 0 }
+#suspects { display:flex; gap:6px }
+#suspects button[aria-pressed=true] { border-color:#ffd483; background:#ffd4831f }
+#vote { color:#ffda97; border-color:#ffda9775 }
+#reveal { background:#ffd18d10; color:#ffdb9c; padding:10px; border-radius:6px; line-height:1.38 }
+#nightHelp { color:#ffd897 }
+#actions #work.repair i { background:#994328 }
+@media (min-width:1060px) and (min-height:570px) {
+  #arrival { margin:auto 6vw auto auto }
+}
+@media (max-width:760px), (max-height:490px) {
+  .night #reset,.night #audio { display:none }
+  .night header { padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right)) }
+  .night nav { gap:5px }
+  .night #place { letter-spacing:.06em }
+  .night #mission small { gap:6px }
+  .night #objective { font-size:21px; max-width:44vw }
+  .night #storm { font-size:14px; padding-inline:8px }
+  #outage { margin-top:4px; max-width:48vw; font-size:12px; padding-inline:8px }
+  #outage kbd { display:none }
+  #companion { top:max(64px,calc(env(safe-area-inset-top) + 48px)); right:max(12px,env(safe-area-inset-right)); min-height:34px; font-size:12px; gap:5px; padding:5px 9px; max-width:44vw; flex-wrap:wrap }
+  .night #feedback { bottom:max(77px,calc(env(safe-area-inset-bottom) + 60px)) }
+  #companion span { font-size:11px }
+  .night #actions { gap:6px; max-width:97vw }
+  .night #actions button { padding:8px 12px; font-size:13px }
+  .night #actions #work { min-width:158px }
+  .night #actions #pass { white-space:normal; line-height:1.15 }
+  .night #guide {display:none}
+}
+@media (max-width:440px) {
+  .nightPanel { padding:18px }
+  #invitation { gap:12px }
+  #invitation canvas { width:111px; height:111px }
+  #roomKey { font-size:18px }
+  #companion span { display:none }
+  .night #storm svg { display:none }
+  .night #mission small svg { display:none }
+  .night #mission small { font-size:9px }
+  .night #objective { font-size:20px }
+}
+@media (max-width:365px) {
+  .night #join span {display:none}
+  #invitation canvas { width:96px; height:96px }
+  #roomURL {font-size:11px}
+}

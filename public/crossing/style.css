@@ -1,0 +1,116 @@
+:root {
+  color-scheme: dark;
+  --gold: #ffd28b;
+  --ivory: #fff5dd;
+  font: 16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color: var(--ivory);
+  background: #081827;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body,main,#harbor,#shade,#boot { margin: 0; width: 100%; height: 100%; overflow: hidden }
+main,#harbor,#shade,#boot { position: absolute; inset: 0 }
+#harbor { touch-action: none; cursor: crosshair }
+#shade {
+  pointer-events: none;
+  background: linear-gradient(180deg,#04101dcc,transparent 19%,transparent 80%,#030f1eab),
+    radial-gradient(ellipse at center,transparent 52%,#04101d4d);
+}
+button, a { appearance: none; font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation }
+button { padding: 0; background: transparent; display: inline-flex; align-items: center; justify-content: center }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+header {
+  position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: flex-start;
+  padding: max(env(safe-area-inset-top),clamp(17px,3.8vh,44px)) clamp(19px,3vw,60px) 0;
+  pointer-events: none; text-shadow: 0 2px 6px #030d16,0 1px 18px #01101c;
+}
+small { text-transform: uppercase; color: var(--gold); letter-spacing: .22em; font-weight: 720; font-size: 11px; display: flex; align-items: center; gap: 10px }
+small svg { width: 24px; height: 24px; filter: drop-shadow(0 1px 5px #03101a) }
+h1,h2 { font-family: Georgia,"Times New Roman",serif; font-weight: 500; margin: 6px 0; line-height: 1.08; letter-spacing: -.025em }
+h1 { font-size: clamp(26px,2.7vw,46px) }
+nav,#storm,#keys,#keys span,#actions { display: flex; align-items: center; gap: 10px }
+nav { pointer-events: auto }
+nav button, #storm { border-radius: 40px; height: 43px; background: #071829b8; border: 1px solid #fff3d943; box-shadow: 0 2px 12px #020e1a33 }
+nav button { width: 43px }
+nav button:hover, #restart:hover { background: #18374e }
+#storm { padding: 0 16px; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums }
+#storm svg { color: var(--gold) }
+#storm.urgent { color: #ffaba0; border-color: #ef7c62a6 }
+#audio[aria-pressed=false] #audible, #audio[aria-pressed=true] #muted { display: none }
+#audio[aria-pressed=true] { color: var(--gold) }
+#keys,#actions,#feedback,#touch {
+  position: absolute; bottom: max(24px,env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  color: #fff3de; font-size: 14px; font-weight: 550; white-space: nowrap; text-shadow: 0 1px 6px #000;
+}
+#keys { gap: clamp(14px,2vw,40px); pointer-events: none; transition: opacity .3s }
+kbd { font-family: inherit; font-size: 12px; font-weight: 650; letter-spacing: .04em; padding: 4px 8px; min-width: 25px; display: inline-block; text-align: center; border: 1px solid #fff6dd70; border-bottom-width: 2px; border-radius: 5px; background: #081622b0 }
+#keys span { gap: 7px }
+#touch { display: none; font-size: 13px; pointer-events: none }
+#feedback {
+  pointer-events: none; text-align: center; bottom: 86px; max-width: 90%; white-space: normal;
+  width: max-content; line-height: 1.35; padding: 9px 22px; background: #081626df; border-radius: 7px;
+}
+#feedback.warn { color: #ffcf95; background: #32140fee }
+#actions { gap: 9px; bottom: max(18px,env(safe-area-inset-bottom)) }
+#actions button { padding: 10px 19px; border: 1px solid #fff4d563; background: #081a2bf0; border-radius: 28px; gap: 10px; min-height: 46px; box-shadow: 0 2px 9px #0004 }
+#actions button:not(:disabled):hover { background: #18364f }
+#actions button kbd { color: var(--gold); border-color: #ffd68a80 }
+#actions button:disabled { color: var(--gold); cursor: default }
+#actions button:disabled kbd { display: none }
+#actions:not([hidden]) ~ :is(#keys,#touch) { display:none }
+#marker { position:absolute; width:52px; height:52px; transform:translate(-50%,-50%); filter:drop-shadow(0 2px 5px #000c) }
+#marker span { width:20px; height:20px; background:#0b1b2bca; border:2px solid var(--gold); transform: rotate(45deg); box-shadow:0 0 0 3px #201d1b66; display:grid; place-items:center; animation:bob 2s infinite ease-in-out }
+#marker span::before { content:""; width:7px; height:7px; background:var(--gold) }
+#marker:hover span { background: #ffda95 }
+#marker:hover span::before { background:#09121f }
+#marker.edge span { border-width: 0 3px 3px 0; animation:none; border-radius:3px; transform:rotate(var(--arrow)) }
+@keyframes bob { 50% { transform: translateY(5px) rotate(45deg) } }
+#boot { display: grid; place-content: center; background: #081623; color: var(--gold); font: 24px Georgia,serif }
+dialog { background: linear-gradient(170deg,#152f40f7,#081522f9); border: 1px solid #efd6ab55; border-radius: 15px; color: var(--ivory); padding: clamp(22px,4vw,36px); width: min(91vw,440px); max-height: 91dvh; box-shadow: 0 15px 70px #0007 }
+dialog::backdrop { background:#05122077; backdrop-filter: blur(4px) }
+dialog.result { margin: auto auto max(18px,5vh); padding: 20px 26px; background: #091b29ed }
+dialog.result::backdrop { background: linear-gradient(transparent 45%,#01111b66); backdrop-filter: none }
+dialog.result h2 { font-size: 30px }
+dialog.result p { margin: 8px 0 }
+dialog.result a { margin-top: 12px }
+@media (max-height: 520px) {
+  dialog.result { width: min(340px,46vw); margin: auto 16px 16px auto }
+}
+dialog small { margin-bottom: 12px }
+h2 { font-size: 36px }
+dialog p { color: #e4e6df; line-height: 1.48; font-size: 15px; margin: 15px 0 18px }
+dialog .tip { font-size: 13px; color:#c4d2d7 }
+#guide { display: grid; grid-template-columns: 1fr auto; gap: 10px; border-block: 1px solid #cfe7f026; padding-block: 15px; font-size: 14px }
+#guide b { text-align: right; color: var(--gold) }
+dialog button { width: 100%; min-height: 46px; border-radius: 7px; margin-top: 8px; font-weight: 650; border: 1px solid #e8eee439 }
+#resume, #resume[hidden]+#restart { color: #162333; background: var(--gold) }
+dialog a { display:block; text-decoration:none; text-align:center; font-size:14px; margin-top:20px; color:#cad7da }
+dialog a:hover { color: var(--gold) }
+@media (max-width:680px), (pointer:coarse) {
+  #keys, #actions kbd { display:none }
+  #touch { display:block }
+}
+@media (max-width:680px), (max-height:490px) {
+  header { padding: max(env(safe-area-inset-top),14px) 13px 0; gap: 6px }
+  nav { gap:5px }
+  nav button, #storm { height:38px }
+  nav button { width:38px }
+  #storm { padding:0 9px; gap:5px; font-size:16px }
+  nav svg { width:18px }
+  h1 { font-size:23px; max-width: 48vw }
+  small { font-size:9px; letter-spacing:.14em; gap:5px }
+  small svg { width:17px }
+  #actions button { font-size:14px; padding: 8px 18px }
+  #feedback { font-size:13px; padding-inline:12px; bottom: 77px }
+  #keys { bottom: 12px }
+}
+@media (max-width:380px) {
+  #storm svg { display:none }
+  h1 { font-size:20px }
+  small { font-size:8px }
+}
+@media (prefers-reduced-motion: reduce) { #marker span { animation:none } }

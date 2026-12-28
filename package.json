@@ -1,14 +1,20 @@
 {
   "name": "harbor-blackout",
-  "version": "0.1.0",
-  "description": "A local multiplayer game of storm rescue and hidden loyalties",
+  "version": "0.2.0",
+  "description": "A private multiplayer game of storm rescue and hidden loyalties",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
     "start": "node server.mjs",
+    "wifi": "node server.mjs --wifi",
+    "internet": "node server.mjs --internet",
     "test": "node --test test/*.test.mjs",
-    "test:browser": "node test/browser.mjs"
+    "test:browser": "node test/browser.mjs && node test/ferry.browser.mjs && node test/ferry.browser.mjs --solo && node test/ferry.crew.browser.mjs",
+    "test:ferry": "node test/ferry.browser.mjs",
+    "prepare:relay": "node scripts/relay.mjs",
+    "release": "node scripts/release.mjs",
+    "test:release": "node test/release.browser.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.58.2"

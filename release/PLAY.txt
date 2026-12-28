@@ -1,0 +1,93 @@
+THE LAST FERRY    /    Puerto Bruma    /    Private alpha
+
+You have ten minutes to get off the island. Bring up to three friends.
+All human players are loyal. One of the five locals is working against you.
+
+START
+
+On an Apple Silicon Mac, open The Last Ferry.app and click Play on this Mac.
+Keep the app open while you play. Stop hosting ends the session for everyone.
+
+With the portable edition, use Node.js 22 or newer and run npm start in the
+folder containing server.mjs. No package install is needed. Open the local
+address printed in the terminal. Stop with Control-C.
+
+Use a browser with WebGL 2 and graphics acceleration. Chrome is the tested
+browser. Click the speaker to hear the harbor. Keep your game tab visible.
+
+INVITE YOUR CREW
+
+Online, choose Host online in the Mac app. Wait for Copy invite link.
+It can take a few minutes. Send that full HTTPS link privately to up to
+three friends. Guests can also scan the QR code. Keep the local address
+starting with 127.0.0.1 for yourself.
+
+Guests open the invite in a browser with cookies and site storage enabled.
+Each guest chooses a nickname and presses Join crew. Check the names and
+press Start together. Friends can join only while the lobby is open.
+
+Anyone with the current link can take an open place. Use New link to
+replace an invitation. Removing a guest also replaces the old link.
+Refresh the same tab to reconnect. After eight seconds offline a player
+drops carried supplies. The storm and rescue timers keep running.
+
+Keep the Mac awake, the app running and your tab open. Cloudflare relays
+online play over a temporary connection that may be interrupted. If it
+drops, wait for the lobby to reconnect. The app keeps checking the
+address while you host. Stop hosting closes all rooms and the link.
+A new session gets a new address.
+
+For online hosting in the portable edition, have cloudflared on your PATH
+or set CLOUDFLARED to its absolute path. Run npm run internet.
+
+LOCAL OPTIONS
+
+Choose Host on Wi-Fi in the Mac app, or run npm run wifi. Pick a trusted
+private network. Guests on that Wi-Fi can scan the QR code, or open the
+guest address and enter the seven-character code. This mode uses local
+HTTP. Keep port forwarding off.
+
+On one computer, click the lobby code and open the copied invitation in
+a fresh browser window for each extra player.
+
+YOUR FIRST RUN
+
+1. Search the turquoise case beside the boathouse. Open the chart and use
+   the suggested route to walk. Use its radio buttons to divide jobs.
+   Check the tunnel, warehouse, house and open docks. Open doors with E.
+   At three items, open a case and choose Swap to trade one pocket. You
+   can keep your supplies instead. A friend can take the item you leave.
+2. Take a battery to North light and two fuel cans to the shipyard tank.
+   At the tank, use tools to padlock the fuel for 75 seconds. You can
+   still add more. The boathouse heals you until it floods.
+3. Compare radio claims with your sightings. Select a suspect on the chart.
+   Your call is a hunch. Move close to restrain someone. You only have one
+   set of cuffs. Use them again to release the wrong person.
+4. When the signal is ready, spend a flare at the tank or beacon to call
+   early, or wait. Early pickup speeds up the storm until the ferry docks.
+5. The pilot announces the landing at flood tide. Board the ferry. A free
+   traitor aboard can sink it. Restrain the culprit or shield the stern
+   engine with tools and a spare battery. An innocent worker at the stern
+   can be fixing the pump. The red wheel means it is running.
+6. Release the bow and stern lines within nine seconds of each other.
+   Two players take one each. Solo, release both within fifteen seconds.
+   Guard the engine until the ramp lifts. Either line can stop the launch.
+7. Read the ship’s log together before the host returns to the lobby.
+   Find out who lied, who helped and who really got aboard. If you are
+   lost, switch between survivors with Watch next player.
+
+CONTROLS
+
+WASD or arrows move. Shift sprints. Right-click a destination or drag to
+orbit the camera. Scroll to zoom. Z recenters. E works, collects or rescues.
+Move to cancel work. Left click strikes, J targets a hound, Space dodges.
+Hold F to aim a flare and release to shoot. Q restrains or releases, X shoves.
+B builds with tools. M opens the chart. V calls for help. Tab opens
+actions. H opens the guide.
+
+On touch screens drag the stick, tap to walk, drag the view to orbit and
+pinch to zoom. Tap the map, the gold action prompt or the three dots.
+Drag the flare to aim. The storm clock runs while menus are open.
+
+This build is a private playtest. There is no public matchmaking, cloud save
+or account. On a lost connection, reload the same tab before closing it.

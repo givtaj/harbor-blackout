@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>The Last Ferry · Puerto Bruma</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/ferry/style.css">
+  <script type="module" src="/ferry/client.js"></script>
+</head>
+<body class="landing" data-release="">
+  <canvas id="waterfront" aria-label="Puerto Bruma, 3D harbor"></canvas>
+  <div id="shade"></div>
+  <div id="labels"></div>
+  <div id="loading" role="status"><img src="/mark.svg" alt="" width="44">Lighting the harbor…</div>
+  <section id="recovery" hidden>
+    <div class="issue">Puerto Bruma</div>
+    <h2 id="retryTitle"></h2>
+    <p id="retryMessage"></p>
+    <button class="primary" id="reload">Reload game <i data-icon="arrow"></i></button>
+  </section>
+  <div id="network" role="status" hidden></div>
+
+  <header id="mast">
+    <a id="homeLink" href="/"><img src="/mark.svg" width="32" height="32" alt=""> Puerto Bruma <span id="edition" hidden></span></a>
+    <div class="tools">
+      <button id="sound" aria-label="Toggle sound" title="Toggle sound" aria-pressed="false"><i data-icon="mute"></i></button>
+      <button id="guide" title="Field guide (H)" aria-label="Field guide"><i data-icon="book"></i></button>
+    </div>
+  </header>
+  <main id="intro" hidden>
+    <div id="story">
+      <div class="issue"><span></span>Storm warning<span></span></div>
+      <h1>The Last <em>Ferry</em></h1>
+      <p>Ten minutes to escape the harbor.<br>One of the five locals is a traitor.</p>
+    </div>
+    <div id="lobby" hidden>
+      <div class="crewline">
+        <label><small id="nameLabel">Your name</small><input id="name" autocomplete="off" maxlength="13" aria-label="Your name"></label>
+        <div><small id="crewCount">Crew · 1 / 4</small><div id="roster" aria-live="polite"></div></div>
+      </div>
+      <div id="management" hidden>
+        <p id="question"></p>
+        <button id="cancelChange">Cancel</button><button id="confirmChange"></button>
+      </div>
+      <p id="publishing" role="status" hidden></p>
+      <div id="invitation" hidden>
+        <canvas id="qr" role="img" aria-label="Scan for an invitation"></canvas>
+        <div>
+          <small id="networkType">Invite a crewmate</small>
+          <button id="copy" title="Copy invite link"><strong id="code"></strong><i data-icon="copy"></i></button>
+          <div id="address"></div>
+          <input id="manualLink" aria-label="Private invite to copy" readonly hidden>
+          <button id="renew" hidden>New link</button>
+        </div>
+      </div>
+      <button id="replace" class="link" hidden>Replace disconnected guest</button>
+      <button id="start" class="primary">Start solo <i data-icon="arrow"></i></button>
+      <p id="waiting" hidden>Waiting for the skipper to start.</p>
+      <button class="link guideLink" data-open="help">How to play</button>
+    </div>
+    <form id="join" hidden>
+      <p id="welcome" hidden>Private crew invitation · Join before departure</p>
+      <label id="codeField"><small>Room code</small><input name="code" maxlength="7" autocapitalize="characters" placeholder="Seven characters" required autocomplete="off"></label>
+      <label><small>Your name</small><input name="guest" maxlength="13" autocomplete="off" placeholder="Sailor"></label>
+      <button class="primary">Join crew <i data-icon="arrow"></i></button>
+    </form>
+  </main>
+
+  <section id="play" hidden>
+    <button id="mission" data-open="chart" title="Open suggested routes (M)">
+      <span class="line"><strong id="clock">10:00</strong><span id="weather"></span></span>
+      <b id="task"></b>
+      <span id="status"><span id="beacon"></span><span id="fuel"></span><span id="detained" hidden></span></span>
+    </button>
+    <div id="radio"><button id="log" data-open="chart"><i data-icon="radio"></i><span id="call"></span></button></div>
+    <div id="radar">
+      <button id="map" data-open="chart" title="Chart and radio (M)" aria-label="Chart and radio"><canvas id="mini" width="320" height="320"></canvas><span id="mapLabel"><kbd>M</kbd> Chart</span></button>
+      <b id="place"></b><small id="friend"></small>
+    </div>
+    <button id="spectate" hidden>Watch next player <i data-icon="arrow"></i></button>
+    <div id="emergency" hidden></div>
+    <section id="survival">
+      <div id="myName"></div>
+      <div class="meter"><i data-icon="heart"></i><span><b id="life"></b></span><strong id="hp"></strong></div>
+      <div class="meter"><i data-icon="bolt"></i><span><b id="energy"></b></span></div>
+      <div class="meter"><i data-icon="heat"></i><span><b id="warm"></b></span></div>
+    </section>
+    <div id="pack">
+      <button class="slot" data-slot="0"></button><button class="slot" data-slot="1"></button><button class="slot" data-slot="2"></button>
+      <button id="rounds" data-act="shoot" title="Fire flare (F)"><i data-icon="flare"></i><b></b><kbd>F</kbd></button>
+    </div>
+    <div id="center">
+      <div id="note" role="status"></div>
+      <button id="extra" hidden><kbd></kbd><b></b></button>
+      <button id="use" data-act="use"><kbd>E</kbd><b>Interact</b><span></span></button>
+      <div id="hint"></div>
+    </div>
+    <div id="quick">
+      <button data-act="attack" title="Strike"><i data-icon="hook"></i><span>Strike</span><kbd>Click</kbd></button>
+      <button data-act="dodge" id="dodge" title="Dodge"><i data-icon="boot"></i><span>Dodge</span><kbd>Space</kbd></button>
+      <button id="more" data-open="actions" title="Crew and equipment"><i data-icon="more"></i><span>Actions</span><kbd>Tab</kbd></button>
+    </div>
+    <div id="stick" aria-label="Drag to move"><span></span></div>
+    <canvas id="aim" hidden></canvas>
+  </section>
+
+  <div id="overlay" hidden>
+    <section class="sheet" id="chart" hidden>
+      <div class="issue">Navigation</div>
+      <div class="chartHead"><h2>Harbor chart</h2><button id="findNotes">Crew &amp; suspects ↓</button></div>
+      <div class="split">
+        <div class="survey">
+          <button id="course" hidden>
+            <span><strong id="courseTitle"></strong><small id="courseTip"></small></span><i data-icon="arrow"></i>
+          </button>
+          <canvas id="plot" width="856" height="856" aria-label="Pick a destination on the harbor chart"></canvas>
+          <p>Pick a route or tap the map to walk. Open doors and search cases when you arrive.</p>
+          <div id="routes"></div>
+        </div>
+        <aside id="notebook">
+          <div id="teamStatus" hidden><h3>Your crew</h3><div id="teammateList"></div>
+            <div id="signals" role="group" aria-label="Send a radio call"></div></div>
+          <h3>Last sightings</h3>
+          <p id="flagTip">Pick a name to flag a suspect over the radio. Pick it again to take it back.</p>
+          <div id="sightings"></div>
+          <h3>Crew radio</h3>
+          <div id="reports"></div>
+        </aside>
+      </div>
+    </section>
+    <section class="sheet" id="help" hidden>
+      <div class="issue">Field guide</div>
+      <h2>Get out alive</h2>
+      <p><b>Search.</b> Search a turquoise case or tap the chart for a walking route. Up to four players can split between the house, warehouse, tunnel and docks. All human players are loyal.</p>
+      <p><b>Signal.</b> Take a battery to North light and two fuel cans to the shipyard tank. Spend tools there to lock the fuel for 75 seconds. A flare at either site brings the ferry early and speeds up the storm.</p>
+      <p><b>Listen.</b> Use the chart’s radio buttons to divide jobs. Watch who visits the tank. Compare the radio with your sightings on the chart. Flag a suspect to tell your crew, then get close to use the one set of cuffs. You can release a mistaken arrest.</p>
+      <p><b>Escape.</b> At flood tide the pilot names the landing. A free traitor aboard sinks the ferry unless you shield the stern engine with tools and a spare battery. Two of you must release opposite lines within nine seconds. Solo, you have fifteen seconds for both. Guard the engine until the ramp lifts.</p>
+      <details>
+        <summary>Survival and rescues</summary>
+        <p>Dodge across a red windup, strike twice or fire a flare. Leave the low road before a wave. The boathouse heals you until it floods. Use the chart’s <b>Help</b> route to reach a fallen crewmate, then throw a line or revive them.</p>
+        <p>A worker at the stern may be priming the pump. The spinning red wheel buys 12 extra seconds against a leak. Stop departure at either line if you need more time.</p>
+      </details>
+      <div class="bindings">
+        <div><kbd>WASD</kbd> Move <kbd>Shift</kbd> Sprint</div>
+        <div><kbd>E</kbd> Use or rescue</div>
+        <div><kbd>Click</kbd> Strike <kbd>F</kbd> Aim flare</div>
+        <div><kbd>Space</kbd> Dodge</div>
+        <div><kbd>Right click</kbd> Walk or drag to orbit</div>
+        <div><kbd>M</kbd> Chart &amp; radio</div>
+        <div><kbd>C</kbd> Recruit <kbd>Q</kbd> Cuff</div>
+        <div><kbd>X</kbd> Shove <kbd>R</kbd> Carry</div>
+        <div><kbd>1–3</kbd> Use <kbd>B</kbd> Build</div>
+        <div><kbd>T</kbd> Throw <kbd>G</kbd> Drop</div>
+      </div>
+      <p class="desktopInfo">Hold F or T to aim and release to fire or throw. J strikes toward the nearest hound. Select a pocket under Actions to throw or drop it.</p>
+      <p class="touchInfo">Drag the stick to move, pull to its edge to sprint. Tap the ground to walk, drag to orbit and pinch to zoom. Tap a pocket to use it. Drag the flare button to aim or tap for the nearest hound. More actions are under •••.</p>
+      <button id="reset" class="danger" hidden>Abandon run and return to lobby</button>
+    </section>
+    <section class="sheet" id="journal" hidden>
+      <div class="issue">After the storm</div>
+      <h2>Ship’s log</h2>
+      <p id="truth"></p>
+      <div id="calls"></div>
+      <ol id="timeline"></ol>
+      <button class="link" data-close>Return to result</button>
+    </section>
+    <section class="sheet" id="exchange" hidden>
+      <div class="issue">Pockets full</div>
+      <h2 id="swapTitle"></h2>
+      <p>Choose what to leave here. A crewmate can pick it up.</p>
+      <div id="options"></div>
+      <button class="link" data-close>Keep my supplies</button>
+    </section>
+    <section class="sheet" id="actions" hidden>
+      <div class="issue">Equipment &amp; crew</div>
+      <h2>Actions</h2>
+      <div id="pockets"></div>
+      <div class="grid">
+        <button data-act="item">Use selected <kbd>1–3</kbd></button>
+        <button data-act="build" id="build">Build</button>
+        <button data-act="throw">Throw selected <kbd>T</kbd></button>
+        <button data-act="drop">Drop selected <kbd>G</kbd></button>
+        <button data-act="push">Shove <kbd>X</kbd></button>
+        <button data-act="cuff" id="cuff">Restrain <kbd>Q</kbd></button>
+        <button data-act="carry" id="carry">Carry <kbd>R</kbd></button>
+        <button data-act="order" id="order">Recruit <kbd>C</kbd></button>
+        <button data-act="call">Call for help <kbd>V</kbd></button>
+        <button data-act="home">Center view <kbd>Z</kbd></button>
+      </div>
+      <p id="pocketNote"></p>
+    </section>
+    <button id="back" aria-label="Close" title="Close (Esc)"><i data-icon="close"></i></button>
+  </div>
+
+  <section id="outcome" hidden>
+    <div class="issue" id="ending"></div>
+    <h2 id="verdict"></h2>
+    <p id="reason"></p>
+    <div id="recap"></div>
+    <button id="reveal" data-open="journal"><i data-icon="book"></i> Read the ship’s log <i data-icon="arrow"></i></button>
+    <button class="primary" id="again">Back to lobby <i data-icon="arrow"></i></button>
+    <p id="againGuest" hidden>Waiting for the host to start a new round.</p>
+  </section>
+</body>
+</html>
