@@ -22,7 +22,9 @@ With explicit approval for temporary network access, use `FERRY_HOST=http://127.
 
 ## Building the player edition
 
-Use Node.js 22 or newer with `zip` and `unzip`. On an Apple Silicon Mac the default build also uses Swift, AppKit, the Apple command line tools and a standalone Node distribution with its matching LICENSE. The included Node binary keeps its existing signature. The Mac app is signed locally for a private playtest. It has no Developer ID distribution signature or notarization.
+Use Node.js 22 or newer with `zip` and `unzip`. On an Apple Silicon Mac the default build also uses Swift, AppKit, the Apple command line tools and a standalone Node distribution with its matching LICENSE. The included Node binary keeps its existing signature. The Mac app uses an ad hoc signature and has no Developer ID distribution signature or notarization.
+
+The [v0.2.0 downloads](https://github.com/givtaj/harbor-blackout/releases/tag/v0.2.0) were built from [the tagged source](https://github.com/givtaj/harbor-blackout/tree/v0.2.0) with Node.js 22.24.0 for Apple silicon and cloudflared 2026.12.2. To check a download, compare its SHA-256 digest with the matching filename in [SHA256SUMS](https://github.com/givtaj/harbor-blackout/releases/download/v0.2.0/SHA256SUMS).
 
 For the Mac build, run `npm run prepare:relay` once before packaging. It fetches the pinned official Apple Silicon binary and licence into `output/relay/` and verifies the hashes and Apple signing identity. No global installation is needed. The portable ZIP needs a separate connector only for online hosting.
 

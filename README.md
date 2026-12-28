@@ -4,6 +4,12 @@
 
 A storm is closing in on Puerto Bruma. You and your friends have ten minutes to light the beacon, fuel the ferry and get everyone aboard. Five locals are helping. One of them is trying to sink the boat.
 
+**[Download the portable ZIP](https://github.com/givtaj/harbor-blackout/releases/download/v0.2.0/The-Last-Ferry-0.2.0-portable.zip)** · [Mac app for Apple silicon](https://github.com/givtaj/harbor-blackout/releases/download/v0.2.0/The-Last-Ferry-0.2.0-mac-arm64.zip) · [v0.2.0 release notes and checksums](https://github.com/givtaj/harbor-blackout/releases/tag/v0.2.0)
+
+**Quick start** — Extract the portable ZIP, open a terminal in **The Last Ferry Portable** and run `npm start` with [Node.js 22 or newer](https://nodejs.org/en/download). Open the address it prints and choose **Start solo**. Only the host needs a download.
+
+**Mac users** — The app requires macOS 14 or newer and includes Node.js. Apple Gatekeeper rejected this locally signed, unnotarized build in our check. We recommend the portable ZIP if macOS blocks the app.
+
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/ferry-still.webp">
   <img src="docs/ferry.webp" width="864" alt="Four crew members split up outside the lit boathouse. The player in yellow dodges a hound on the wet stone crossing.">
@@ -13,7 +19,7 @@ A storm is closing in on Puerto Bruma. You and your friends have ten minutes to 
 
 ## Play locally
 
-Install [Node.js 22 or newer](https://nodejs.org/) and use a browser with WebGL 2 and graphics acceleration. The game runs directly from source. You can skip dependency installation and building.
+Both downloads open directly into The Last Ferry. Use a browser with WebGL 2 and graphics acceleration. If you also want the earlier game modes, run the source checkout with Node.js 22 or newer. No dependency installation or build step is needed.
 
 ```sh
 git clone https://github.com/givtaj/harbor-blackout.git
@@ -27,13 +33,13 @@ The default server listens on this computer only. The [main menu](http://127.0.0
 
 ## Bring up to three friends
 
-One person hosts. Everyone else needs just a browser. Choose one command in the project folder.
+One person hosts. Everyone else needs just a browser. Choose one command in the portable folder or source checkout. In the Mac app, choose **Play on this Mac**, **Host on Wi-Fi** or **Host online** instead.
 
 | Where you are playing | Host command | How friends join |
 | --- | --- | --- |
 | One computer | `npm start` | Click the code in the [lobby](http://127.0.0.1:4177/ferry) and open the copied link in a fresh window per player. |
 | Same trusted Wi-Fi | `npm run wifi` | Open the [Wi-Fi lobby](http://127.0.0.1:4188/ferry) on the host. Guests scan the QR code or use the guest address and code. |
-| Different networks | `npm run internet` | Install [cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) on the host first. Open the printed local address and wait for **Copy invite link**. Share the full HTTPS link privately. |
+| Different networks | `npm run internet` | The Mac app includes [cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/). Terminal hosts install it first. Open the local lobby and wait for **Copy invite link**. Share the full HTTPS link privately. |
 
 Check the names and choose **Start together**. All human players are teammates. Keep the host awake and the server running. To reconnect, refresh the same tab. Stopping the server ends the room.
 

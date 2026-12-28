@@ -2,7 +2,7 @@
 
 ## The Last Ferry
 
-**Community alpha 0.2.0** supports one to four human teammates and a ten-minute storm. Every guest plays in a browser. The source checkout, Mac app and portable edition start locally by default. Wi-Fi and private internet hosting are separate, explicit choices. The host owns the clock and the game. Rooms disappear when hosting stops. This alpha ships as source. There is no public matchmaking or persistent server.
+**[Community alpha 0.2.0](https://github.com/givtaj/harbor-blackout/releases/tag/v0.2.0)** supports one to four human teammates and a ten-minute storm. Every guest plays in a browser. The source checkout, Mac app and portable edition start locally by default. Wi-Fi and private internet hosting are separate, explicit choices. The host owns the clock and the game. Rooms disappear when hosting stops. There is no public matchmaking or persistent server.
 
 The new playtest starts at [the ferry lobby](http://127.0.0.1:4177/ferry). Up to four people share the harbor with five autonomous survivors. One of those five is working against them. The original modes keep their rules and rooms. The ferry uses the same follow camera, terrain and runner rigs and adds a house, salt warehouse, a tunnel between shores and a boarding ramp to a separate playable deck.
 
