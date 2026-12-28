@@ -1,5 +1,4 @@
-import {randomInt} from 'node:crypto'
-import {GameError} from '../engine.mjs'
+import {GameError} from '../rules.mjs'
 import {route} from '../harbor/navigation.mjs'
 import {inside,flooded,distance,clamp,ground} from '../public/harbor/terrain.js'
 import {HOME,TOWER,TANK,PORT,STARBOARD,items,doors,bridges,caches,floor,place,onFloor,step,sight,
@@ -92,7 +91,15 @@ function newRun(now,draw,round,runners) {
   supplies(g)
   return g
 }
-export function createFerry(now,draw=randomInt) {
+// The Node host supplies crypto.randomInt. A browser worker can draw
+// locally without loading the multiplayer server or its credentials.
+function browserDraw(count) {
+  const limit=2**32-(2**32%count)
+  let value
+  do { value=crypto.getRandomValues(new Uint32Array(1))[0] } while(value>=limit)
+  return value%count
+}
+export function createFerry(now,draw=browserDraw) {
   return newRun(now,draw,1,[person(0,'Skipper')])
 }
 export function boardFerry(g,name,now) {
@@ -1252,7 +1259,7 @@ function advance(g,now) {
   if(now<=g.last)return
   if(g.phase==='playing') {
     // Limit a simulation step to less than the radius of a person's boot.
-    // No browser timestamp is used. Parked tabs cannot stop the countdown.
+    // Only the simulation host supplies time. Inputs carry no timestamp.
     while(g.last<now&&g.phase==='playing') {
       const ms=Math.min(40,now-g.last)
       g.last+=ms

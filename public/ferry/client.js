@@ -8,11 +8,12 @@ import {controls} from './controls.js'
 import {draw,icon,text,node,outcome,openChart,showSwap} from './display.js'
 
 const el=id=>document.getElementById(id)
+const solo=document.body.hasAttribute('data-solo')
 const version=document.body.dataset.release
 const local=['127.0.0.1','localhost'].includes(location.hostname)
 const internet=document.body.dataset.internet==='true'
-let invitation=internet?(sessionStorage.getItem('bruma.boarding')||''):location.hash.slice(1).toUpperCase()
-const guest=Boolean(invitation)||!local
+let invitation=solo?'':internet?(sessionStorage.getItem('bruma.boarding')||''):location.hash.slice(1).toUpperCase()
+const guest=!solo&&(Boolean(invitation)||!local)
 const activeKey='bruma.ferry.active'
 const seat=code=>'bruma.ferry.'+(code?'guest.'+code:'host')
 function identity(key) {
@@ -27,7 +28,7 @@ function identity(key) {
   return token
 }
 const previous=guest&&internet?(!invitation&&sessionStorage.getItem(activeKey)):invitation&&sessionStorage.getItem(seat(invitation))
-let token=guest?previous:identity(seat())
+let token=solo?null:guest?previous:identity(seat())
 let state,scene,received=0,lastPaint=0,lastPoll=0,next=0,busy=false,connecting=false,noticeTimer,link=''
 let soundOn=false
 let unavailable=false
@@ -79,7 +80,7 @@ el('reset').onclick=()=>{
     menu(null);send({type:'reset'});el('reset').dataset.confirm=''
   }else{
     el('reset').dataset.confirm='yes'
-    text('reset','Confirm end for everyone')
+    text('reset',solo?'Confirm end of run':'Confirm end for everyone')
     setTimeout(()=>{text('reset','Abandon run and return to lobby');el('reset').dataset.confirm=''},4000)
   }
 }
@@ -143,6 +144,7 @@ join.onsubmit=e=>{
   request({join:code,name:join.elements.guest.value.trim()})
 }
 function lobby(s) {
+  if(solo)return
   const name=el('name')
   if(document.activeElement!==name&&!pending.some(x=>x.type==='name')&&name.value!==s.name)name.value=s.name
   const mates=s.teammates
@@ -242,18 +244,32 @@ function accept(next) {
   }
 }
 let retry=null
+let simulation
+// Only one request can be in flight, including while the worker starts.
+// The static site never issues a network request for a seat or a command.
+async function exchange(body) {
+  if(solo) {
+    simulation??=new Worker(new URL('./solo.js',import.meta.url),{type:'module'})
+    return new Promise((resolve,reject)=>{
+      simulation.onmessage=e=>resolve(e.data)
+      simulation.onerror=simulation.onmessageerror=reject
+      simulation.postMessage(body)
+    })
+  }
+  const response=await fetch('/api/ferry',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+    body:JSON.stringify(body),signal:AbortSignal.timeout(5500)})
+  return {status:response.status,data:await response.json()}
+}
 async function request(initial=null) {
-  if(!token||busy||(!initial&&performance.now()<next))return
+  if(unavailable||(!solo&&!token)||busy||(!initial&&performance.now()<next))return
   const body=initial||retry||(pending.length&&state?{seq:state.seq+1,round:state.round,input:pending.shift()}:{})
   retry=null;busy=true;lastPoll=performance.now()
   try {
-    const r=await fetch('/api/ferry',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
-      body:JSON.stringify(body),signal:AbortSignal.timeout(5500)})
-    const data=await r.json()
-    if(!r.ok) {
-      if(guest&&(body.join||r.status===401))joinScreen(r.status===401||r.status===404)
-      if(r.status===409||r.status===401)pending.length=0
-      if(r.status===429)next=performance.now()+1200
+    const {status,data}=await exchange(body)
+    if(status>=400) {
+      if(guest&&(body.join||status===401))joinScreen(status===401||status===404)
+      if(status===409||status===401)pending.length=0
+      if(status===429)next=performance.now()+1200
       if(body.input?.type==='name')pending.length=0
       toast(data.error);return
     }
@@ -267,6 +283,11 @@ async function request(initial=null) {
     connecting=false
     accept(data)
   }catch(error) {
+    if(solo){
+      console.error(error)
+      recover('Solo game interrupted','Reload to start a new run. If it still won’t start, try a recent browser with Web Workers enabled.')
+      return
+    }
     if(error instanceof TypeError&&error.message!=='Failed to fetch'&&!/network|fetch|load failed/i.test(error.message)){
       console.error(error);toast(error.message);return
     }
@@ -321,16 +342,22 @@ function clampAge(n){return Math.max(0,Math.min(internet&&guest?140:65,n))}
 async function init() {
   if(guest||version)el('homeLink').removeAttribute('href')
   if(version){text('edition','v'+version);el('edition').hidden=false}
+  if(solo) {
+    el('hostGuide').hidden=false
+    text('flagTip','Pick a name to flag a suspect. Pick it again to take it back.')
+  }
   if(guest&&!token)joinScreen()
-  ;[scene]=await Promise.all([makeScene(canvas,scenery),token?request():null])
+  ;[scene]=await Promise.all([makeScene(canvas,scenery),solo||token?request():null])
+  if(unavailable)return
   el('loading').hidden=true
   requestAnimationFrame(frame)
   setInterval(()=>{
-    if(!unavailable&&token&&performance.now()-lastPoll>(state?.phase==='playing'?39:550))request()
+    if(!unavailable&&(solo||token)&&performance.now()-lastPoll>(state?.phase==='playing'?39:550))request()
   },13)
 }
 function recover(title,message) {
   unavailable=true
+  simulation?.terminate()
   control.clear()
   sound.setEnabled(false)
   el('loading').hidden=true;el('recovery').hidden=false
@@ -339,7 +366,7 @@ function recover(title,message) {
 el('reload').onclick=()=>location.reload()
 canvas.addEventListener('webglcontextlost',event=>{
   event.preventDefault()
-  recover('Display interrupted','Reload this tab to rejoin your crew. The storm clock keeps running.')
+  recover('Display interrupted',solo?'Reload this tab to start a new solo run.':'Reload this tab to rejoin your crew. The storm clock keeps running.')
 })
 init().catch(error=>{
   console.error(error)

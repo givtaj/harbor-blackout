@@ -100,6 +100,11 @@ label small,.crewline small{margin:0 0 6px}
 .lobbyLinks{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:8px;font-size:13px;color:#d8e5e3}
 .lobbyLinks>*{padding:5px 0}
 .lobbyLinks a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a8c9ce88}
+body:not([data-solo]) .soloTip,[data-solo] .teamTip,[data-solo] .crewline{display:none}
+[data-solo] #lobby{margin-top:5px}
+[data-solo] .lobbyLinks{gap:clamp(10px,3vw,24px);flex-wrap:wrap;row-gap:0}
+[data-solo] .lobbyLinks>*{min-height:40px;display:inline-flex;align-items:center}
+[data-solo] .soloTip{color:var(--mint)}
 #join:not([hidden])~.lobbyLinks{max-width:350px}
 #waiting{margin-top:18px;color:var(--mint)}
 #join{display:grid;gap:15px;max-width:350px}

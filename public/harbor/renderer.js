@@ -402,7 +402,7 @@ export async function makeScene(canvas,extension=null) {
   const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})
   if (!gl) throw Error('WebGL 2 is unavailable. Enable graphics acceleration in the browser.')
   const atlas=new Image()
-  atlas.src='/harbor/materials.png'
+  atlas.src=new URL('./materials.png',import.meta.url).href
   const solid=program(gl,shader.objectVS,shader.objectFS)
   const water=program(gl,shader.waterVS,shader.waterFS)
   const shadow=program(gl,shader.shadowVS,shader.shadowFS)

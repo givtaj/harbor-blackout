@@ -8,6 +8,7 @@
 npm test
 npm ci
 npm run test:browser
+npm run test:pages
 ```
 
 `npm test` runs the deterministic engine and loopback HTTP suite with built-in Node tools. Only the browser test needs `npm ci`, which installs the pinned Playwright driver. It uses an existing local Chrome or Chromium. Set `CHROME_PATH` to its executable if discovery fails. On macOS, native Chrome diagnostics go to `chrome.log` beside each test’s screenshots. Page and console errors are still checked by the suite.
@@ -19,6 +20,23 @@ For [the paired ferry check](../test/ferry.browser.mjs), use `npm run test:ferry
 [The four-player test](../test/ferry.crew.browser.mjs) exercises private links, a full room, replacing a middle seat, refresh, radio calls, a four-person escape, a rescue, spectator switching and the shared loss. `node test/ferry.crew.browser.mjs` stays local. On macOS, Core Image reads a test QR from the rendered lobby. Add `--lag` to check a real-time run with 140 ms of artificial latency, lost replies to a join and a radio call, and a guest outage long enough for the other players to see the disconnect.
 
 With explicit approval for temporary network access, use `FERRY_HOST=http://127.0.0.1:4199 node test/ferry.crew.browser.mjs` against a running online host to check the real guest link, movement and refresh in a separate room. Replace the port with the actual one printed by the host. For full matches with a test clock over a disposable relay, use `node test/ferry.crew.browser.mjs --tunnel` with `cloudflared` available. Test participants use the same computer. A separate device on cellular or another network still needs a human playtest.
+
+## Browser edition on GitHub Pages
+
+The Pages build runs one solo match per tab in a dedicated Web Worker. It uses the same [ferry rules](../ferry/engine.mjs) as the Node host. The worker owns the clock, draws roles and sends the renderer only the skipper’s view. Reloading starts a new session. The player controls their own browser, so this separation cannot prevent inspection with developer tools. Hosted multiplayer always uses the Node server for authoritative state and private invitations.
+
+Run these commands from the repository root with Node.js 22 or newer and local Chrome.
+
+```sh
+npm ci
+npm test
+npm run build:pages
+npm run test:pages
+```
+
+[The builder](../scripts/pages.mjs) writes only the allowlisted game modules, assets and credits to `output/pages/`. Its relative URLs work below a project path. [The browser check](../test/pages.browser.mjs) serves those files on loopback under `/harbor-blackout/` without the game API. It checks a desktop and an emulated phone with real time, then runs a solo escape, loss and replay using a test clock and draw. The test fixture stays outside the deployed files.
+
+Publishing requires a separate decision. The [manual Pages workflow](../.github/workflows/pages.yml) runs only on `main`. It tests the selected commit and publishes its static build with a source link to that exact revision. An ordinary push leaves the live game alone. After a deployment, use `npm run test:pages -- --live` for fresh desktop and touch checks against the public site. Verify the README link in a logged-out browser.
 
 ## Building the player edition
 

@@ -89,6 +89,12 @@ The server draws one saboteur per round. Each seat receives only its own role, c
 
 ## Proposed next milestone
 
+### Solo from the README
+
+Open **Play now** in a fresh browser on a laptop and a phone. Choose **Start solo**. Check whether a new player can search the first case, use the chart and identify which two supplies they need without help. Try to explain a suspicious radio report before reading the ship’s log. Play again after an escape or loss. Reloading should return to a fresh solo menu. The **Multiplayer** link should lead to the private hosting instructions.
+
+The [static browser check](test/pages.browser.mjs) covers controls, the first pickup, movement, both endings and replay. A physical phone and a first-time human player remain separate playtests.
+
 ### The Last Ferry with four players over the internet
 
 The host runs `npm run internet` with `cloudflared` installed or chooses **Host online** in a local Mac build. The temporary HTTPS link opens up to three guest places while the host stays on loopback. Keep the link private. Starting, changing the link or removing a guest invalidates outstanding invitations. A returning player resumes their own seat in the original tab. Removing a middle guest never changes the other players’ identities or coats.

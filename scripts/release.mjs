@@ -25,7 +25,7 @@ const json=(file,value)=>writeFileSync(file,JSON.stringify(value,null,2)+'\n')
 
 export function playerFiles(){
   return ['LICENSE','NOTICE.md','docs/licenses/CC-BY-4.0.txt',
-    'engine.mjs','ferry/engine.mjs','ferry/tunnel.mjs','harbor/navigation.mjs','server.mjs',
+    'engine.mjs','rules.mjs','ferry/engine.mjs','ferry/tunnel.mjs','harbor/navigation.mjs','server.mjs',
     ...ferryAssets.map(path=>'public/'+path)].sort()
 }
 

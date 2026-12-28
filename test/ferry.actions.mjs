@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'
 // Both journeys drive the normal controls. The second player uses touch,
 // the others keyboard and mouse. Keep the simulated clock below the seat
 // timeout and require every player to observe each step before continuing.
-export function actions({pages,v,wait,both,rooms,tideAt,stepClock}){
+export function actions({pages,v,wait,both,rooms,tideAt,stepClock,readPick}){
   async function advance(ms) {
     while(ms>0) {
       const k=Math.min(5600,ms)
       const elapsed=v[0].t+k
-      ms-=k;stepClock(k)
+      ms-=k;await stepClock(k)
       await wait(()=>v.every(s=>s?.t===elapsed||s?.verdict),'clock')
     }
   }
@@ -32,9 +32,9 @@ export function actions({pages,v,wait,both,rooms,tideAt,stepClock}){
     const size=s.zone==='quay'?45:rooms[s.zone].w*2+2
     const x=bounds.x+bounds.width*(.5+(pos[0]-(s.zone==='quay'?.5:0))/size)
     const y=bounds.y+bounds.height*(.5+(pos[1]+(s.zone==='quay'?2.6:0))/size)
-    const chosen=t.waitForRequest(r=>r.url().endsWith('/api/ferry')&&r.postDataJSON()?.input?.type==='go')
+    const chosen=readPick?null:t.waitForRequest(r=>r.url().endsWith('/api/ferry')&&r.postDataJSON()?.input?.type==='go')
     await command(i,p=>i===1?p.touchscreen.tap(x,y):p.mouse.click(x,y))
-    const picked=(await chosen).postDataJSON().input.pos
+    const picked=readPick?await readPick(t):(await chosen).postDataJSON().input.pos
     assert.ok(Math.hypot(pos[0]-picked[0],pos[1]-picked[1])<.17,'Chart tap must walk to the displayed point')
   }
   const split=(a,b)=>Promise.all([go(0,a),go(1,b)])

@@ -1,4 +1,6 @@
 import { randomInt, randomUUID } from 'node:crypto'
+import { GameError } from './rules.mjs'
+export { GameError }
 
 const SYSTEMS = ['beacon', 'relay', 'lock']
 const PLACES = ['depot', ...SYSTEMS, 'ferry']
@@ -13,8 +15,6 @@ const SHIELD_MS = 15_000
 const TRACE_MS = 15_000
 const PAIR_MS = 10_000
 const SABOTAGE_MS = 20_000
-
-export class GameError extends Error {}
 
 function requireRule(condition, message) {
   if (!condition) throw new GameError(message)
