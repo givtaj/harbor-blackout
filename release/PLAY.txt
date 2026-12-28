@@ -1,4 +1,4 @@
-THE LAST FERRY    /    Puerto Bruma    /    Private alpha
+THE LAST FERRY    /    Puerto Bruma    /    Community alpha
 
 You have ten minutes to get off the island. Bring up to three friends.
 All human players are loyal. One of the five locals is working against you.
@@ -89,5 +89,12 @@ On touch screens drag the stick, tap to walk, drag the view to orbit and
 pinch to zoom. Tap the map, the gold action prompt or the three dots.
 Drag the flare to aim. The storm clock runs while menus are open.
 
-This build is a private playtest. There is no public matchmaking, cloud save
-or account. On a lost connection, reload the same tab before closing it.
+Rooms are private. There is no public matchmaking, cloud save or account.
+On a lost connection, reload the same tab before closing it.
+
+SOURCE AND LICENSES
+
+Harbor Blackout © 2026 givtaj and contributors. Code under AGPL-3.0-only,
+artwork under CC BY 4.0, without warranty. See LICENSE and NOTICE.md in
+the game folder, or Contents/Resources/game inside the Mac app.
+https://github.com/givtaj/harbor-blackout

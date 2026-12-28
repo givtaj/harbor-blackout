@@ -1,7 +1,9 @@
 {
   "name": "harbor-blackout",
   "version": "0.2.0",
-  "description": "A private multiplayer game of storm rescue and hidden loyalties",
+  "description": "A cooperative browser survival game for one to four players with a hidden saboteur",
+  "license": "AGPL-3.0-only",
+  "repository": "github:givtaj/harbor-blackout",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },

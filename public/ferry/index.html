@@ -57,7 +57,6 @@
       <button id="replace" class="link" hidden>Replace disconnected guest</button>
       <button id="start" class="primary">Start solo <i data-icon="arrow"></i></button>
       <p id="waiting" hidden>Waiting for the skipper to start.</p>
-      <button class="link guideLink" data-open="help">How to play</button>
     </div>
     <form id="join" hidden>
       <p id="welcome" hidden>Private crew invitation · Join before departure</p>
@@ -65,6 +64,10 @@
       <label><small>Your name</small><input name="guest" maxlength="13" autocomplete="off" placeholder="Sailor"></label>
       <button class="primary">Join crew <i data-icon="arrow"></i></button>
     </form>
+    <nav class="lobbyLinks" aria-label="Game information">
+      <button class="guideLink" data-open="help">How to play</button>
+      <a href="https://github.com/givtaj/harbor-blackout" target="_blank" rel="noopener noreferrer">Source &amp; licenses</a>
+    </nav>
   </main>
 
   <section id="play" hidden>

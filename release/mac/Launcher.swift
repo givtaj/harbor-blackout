@@ -121,7 +121,7 @@ final class Launcher: NSObject, NSApplicationDelegate {
         window.contentView = view
 
         let edition = label(NSRect(x: 34, y: 215, width: 540, height: 20), "")
-        edition.attributedStringValue = NSAttributedString(string: "PUERTO BRUMA    /    PRIVATE ALPHA    " + version,
+        edition.attributedStringValue = NSAttributedString(string: "PUERTO BRUMA    /    ALPHA    " + version,
             attributes: [.font: NSFont.systemFont(ofSize: 11, weight: .bold), .kern: 2, .foregroundColor: amber])
         let title = label(NSRect(x: 31, y: 143, width: 540, height: 70), "")
         let heading = NSMutableAttributedString(string: "The Last ", attributes: [

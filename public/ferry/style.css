@@ -97,6 +97,10 @@ label small,.crewline small{margin:0 0 6px}
 .primary:hover{color:#041319}
 .primary:hover i{transform:translateX(4px)}
 .link{display:flex;font-size:13px;margin:12px auto 0;color:#d8e5e3}
+.lobbyLinks{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:8px;font-size:13px;color:#d8e5e3}
+.lobbyLinks>*{padding:5px 0}
+.lobbyLinks a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a8c9ce88}
+#join:not([hidden])~.lobbyLinks{max-width:350px}
 #waiting{margin-top:18px;color:var(--mint)}
 #join{display:grid;gap:15px;max-width:350px}
 #join button{margin-top:3px}

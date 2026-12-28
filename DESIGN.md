@@ -2,7 +2,7 @@
 
 ## The Last Ferry
 
-**Private alpha 0.2.0** supports one to four human teammates and a ten-minute storm. Every guest plays in a browser. The Mac app and portable edition start locally by default. Wi-Fi and private internet hosting are separate, explicit choices. The Mac owns the clock and the game. Rooms disappear when hosting stops. Public matchmaking, distribution and persistence remain out of scope.
+**Community alpha 0.2.0** supports one to four human teammates and a ten-minute storm. Every guest plays in a browser. The source checkout, Mac app and portable edition start locally by default. Wi-Fi and private internet hosting are separate, explicit choices. The host owns the clock and the game. Rooms disappear when hosting stops. This alpha ships as source. There is no public matchmaking or persistent server.
 
 The new playtest starts at [the ferry lobby](http://127.0.0.1:4177/ferry). Up to four people share the harbor with five autonomous survivors. One of those five is working against them. The original modes keep their rules and rooms. The ferry uses the same follow camera, terrain and runner rigs and adds a house, salt warehouse, a tunnel between shores and a boarding ramp to a separate playable deck.
 
@@ -91,7 +91,7 @@ The server draws one saboteur per round. Each seat receives only its own role, c
 
 ### The Last Ferry with four players over the internet
 
-The host chooses **Host online**. The temporary HTTPS link opens up to three guest places while the host stays on loopback. Keep the link private. Starting, changing the link or removing a guest invalidates outstanding invitations. A returning player resumes their own seat in the original tab. Removing a middle guest never changes the other players’ identities or coats.
+The host runs `npm run internet` with `cloudflared` installed or chooses **Host online** in a local Mac build. The temporary HTTPS link opens up to three guest places while the host stays on loopback. Keep the link private. Starting, changing the link or removing a guest invalidates outstanding invitations. A returning player resumes their own seat in the original tab. Removing a middle guest never changes the other players’ identities or coats.
 
 1. Invite a laptop and at least one phone on a different network. Use both the QR and the copied link. Confirm that nicknames, coat colors and open places make sense without coaching. Reject a fifth player. Replace one guest and check that the old link no longer works.
 2. Start with four and split the opening search. Ask players to call jobs using the radio. Check if following the suggested route helps, if the third and fourth search feel worthwhile, and whether a late guest can move, turn and dodge comfortably under real network delay.

@@ -20,6 +20,10 @@ async function player(t) {
   assert.ok(files.every(p=>!/(node_modules|output|\.env|\.git|test|\.log|\.map)/.test(p)))
   const manifest=JSON.parse(readFileSync(join(folder,'package.json')))
   assert.equal(manifest.private,true)
+  assert.equal(manifest.license,'AGPL-3.0-only')
+  assert.equal(manifest.repository,pkg.repository)
+  for(const name of ['LICENSE','NOTICE.md','docs/licenses/CC-BY-4.0.txt'])
+    assert.deepEqual(readFileSync(join(folder,name)),readFileSync(new URL('../'+name,import.meta.url)))
   assert.equal(manifest.version,pkg.version)
   assert.equal(manifest.dependencies,undefined)
   return import(pathToFileURL(join(folder,'server.mjs')))
@@ -46,7 +50,8 @@ test('Standalone edition serves just the ferry, giving all shipped client assets
     assert.ok((await r.arrayBuffer()).byteLength>50,name)
   }
   for(const path of ['/watch','/harbor','/crossing','/api/state','/api/watch','/api/harbor','/api/crossing',
-    '/harbor/client.js','/server.mjs','/ferry/engine.mjs','/package.json','/release/PLAY.txt'])
+    '/harbor/client.js','/server.mjs','/ferry/engine.mjs','/package.json','/release/PLAY.txt',
+    '/LICENSE','/NOTICE.md','/docs/licenses/CC-BY-4.0.txt'])
     assert.equal((await get(path)).status,404,path)
   const r=await fetch(base+'/api/ferry',{method:'POST',headers:{origin:base,'content-type':'application/json',
     authorization:'Bearer '+randomUUID()},body:'{}'})

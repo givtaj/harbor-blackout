@@ -48,6 +48,13 @@ for(const [i,[width,height]] of [[0,[1280,800]],[1,[390,844]]]) {
   tabs.push(page)
 }
 const [a,b]=tabs
+async function checkSource(page) {
+  const link=page.getByRole('link',{name:'Source & licenses'})
+  await link.waitFor()
+  assert.equal(await link.getAttribute('href'),info.repository.replace('github:','https://github.com/'))
+  assert.equal(await link.getAttribute('target'),'_blank')
+  assert.match(await link.getAttribute('rel'),/\bnoreferrer\b/)
+}
 const ss=(page,name)=>page.screenshot({path:folder+'/test-'+name+'.png'})
 const both=name=>Promise.all(tabs.map((p,i)=>ss(p,name+(i?'-phone':''))))
 function status() {
@@ -281,9 +288,17 @@ try {
   if(build) {
     await a.locator('#edition').waitFor()
     assert.match(await a.locator('#edition').innerText(),/^v\d+\.\d+\.\d+$/)
-  }else await a.locator('a[href="/ferry"]').click()
+  }else {
+    await checkSource(a)
+    await a.locator('a[href="/ferry"]').click()
+  }
   await a.locator('#code').waitFor()
   await a.locator('#loading').waitFor({state:'hidden'})
+  await checkSource(a)
+  await a.locator('.guideLink').click()
+  await a.locator('#help').waitFor()
+  await a.locator('#back').click()
+  await a.locator('#overlay').waitFor({state:'hidden'})
   code=await a.locator('#code').innerText()
   assert.match(code,/^[A-HJ-NP-Z2-9]{7}$/)
   assert.equal(await a.locator('#qr').isVisible(),!v[0].invite.base.includes('127.0.0.1'))
@@ -314,6 +329,7 @@ try {
 async function pairedVoyage() {
   await b.goto(v[0].invite.base+'#'+code)
   await b.locator('#loading').waitFor({state:'hidden'})
+  await checkSource(b)
   await b.locator('[name=guest]').fill('Pearl')
   await ss(b,'invite-phone')
   await b.locator('#join button').tap()

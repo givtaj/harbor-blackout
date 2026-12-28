@@ -24,18 +24,20 @@ const copy=(from,to,mode=0o644)=>{
 const json=(file,value)=>writeFileSync(file,JSON.stringify(value,null,2)+'\n')
 
 export function playerFiles(){
-  return ['engine.mjs','ferry/engine.mjs','ferry/tunnel.mjs','harbor/navigation.mjs','server.mjs',
+  return ['LICENSE','NOTICE.md','docs/licenses/CC-BY-4.0.txt',
+    'engine.mjs','ferry/engine.mjs','ferry/tunnel.mjs','harbor/navigation.mjs','server.mjs',
     ...ferryAssets.map(path=>'public/'+path)].sort()
 }
 
-// Never traverse the checkout. Only these server modules, the public assets
-// the game can serve, and a dependency-free package manifest enter a build.
+// Copy licenses alongside the server and public assets. The HTTP allowlist
+// remains separate so the player never exposes files from the checkout.
 export function buildPlayer(folder) {
   if(existsSync(folder))throw Error('Choose a new build folder.')
   ensure(folder)
   for(const name of playerFiles())copy(join(root,name),join(folder,name))
   json(join(folder,'package.json'),{
-    name:'the-last-ferry',version,private:true,type:'module',ferryOnly:true,
+    name:'the-last-ferry',version,license:info.license,repository:info.repository,
+    private:true,type:'module',ferryOnly:true,
     engines:info.engines,scripts:{start:'node server.mjs',wifi:'node server.mjs --wifi',internet:'node server.mjs --internet'}
   })
 }
