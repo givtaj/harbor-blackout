@@ -2,22 +2,30 @@
 
 **The Last Ferry** · 1–4 players · 10 minutes · Community alpha 0.2.0
 
-A storm is closing in on Puerto Bruma. You and your friends have ten minutes to light the beacon, fuel the ferry and get everyone aboard. Five locals are helping. One of them is trying to sink the boat.
+## [▶ Play now](https://givtaj.github.io/harbor-blackout/)
+
+Choose **Start solo** to play in your browser. No download or account needed. [Playing with friends?](#bring-up-to-three-friends)
+
+A storm is closing in on Puerto Bruma. You have ten minutes to light the beacon, fuel the ferry and get everyone aboard. Five locals are helping. One of them is trying to sink the boat.
+
+Press **E** or tap **Search case** beside the boathouse. Press **M** or tap the chart to pick a walking route. Reloading the solo page starts over.
+
+<a href="https://givtaj.github.io/harbor-blackout/" aria-label="Play The Last Ferry solo">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/ferry-still.webp">
+  <img src="docs/ferry.webp" width="864" alt="Four crew members split up outside the lit boathouse. The player in yellow dodges a hound on the wet stone crossing.">
+</picture>
+</a>
+
+*The opening seconds of a four-player run in Chrome, played with automated controls.* [Still image](docs/ferry-still.webp)
+
+## Play locally
 
 **[Download the portable ZIP](https://github.com/givtaj/harbor-blackout/releases/download/v0.2.0/The-Last-Ferry-0.2.0-portable.zip)** · [Mac app for Apple silicon](https://github.com/givtaj/harbor-blackout/releases/download/v0.2.0/The-Last-Ferry-0.2.0-mac-arm64.zip) · [v0.2.0 release notes and checksums](https://github.com/givtaj/harbor-blackout/releases/tag/v0.2.0)
 
 **Quick start** — Extract the portable ZIP, open a terminal in **The Last Ferry Portable** and run `npm start` with [Node.js 22 or newer](https://nodejs.org/en/download). Open the address it prints and choose **Start solo**. Only the host needs a download.
 
 **Mac users** — The app requires macOS 14 or newer and includes Node.js. Apple Gatekeeper rejected this locally signed, unnotarized build in our check. We recommend the portable ZIP if macOS blocks the app.
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/ferry-still.webp">
-  <img src="docs/ferry.webp" width="864" alt="Four crew members split up outside the lit boathouse. The player in yellow dodges a hound on the wet stone crossing.">
-</picture>
-
-*The opening seconds of a four-player run in Chrome, played with automated controls.* [Still image](docs/ferry-still.webp)
-
-## Play locally
 
 Both downloads open directly into The Last Ferry. Use a browser with WebGL 2 and graphics acceleration. If you also want the earlier game modes, run the source checkout with Node.js 22 or newer. No dependency installation or build step is needed.
 
@@ -33,7 +41,7 @@ The default server listens on this computer only. The [main menu](http://127.0.0
 
 ## Bring up to three friends
 
-One person hosts. Everyone else needs just a browser. Choose one command in the portable folder or source checkout. In the Mac app, choose **Play on this Mac**, **Host on Wi-Fi** or **Host online** instead.
+The [browser edition](https://givtaj.github.io/harbor-blackout/) is for solo play. For multiplayer, one person [hosts the game locally](#play-locally) and up to three friends join by invitation in a browser. Choose one command in the portable folder or source checkout. In the Mac app, choose **Play on this Mac**, **Host on Wi-Fi** or **Host online** instead.
 
 | Where you are playing | Host command | How friends join |
 | --- | --- | --- |

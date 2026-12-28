@@ -1,8 +1,10 @@
 # Harbor Blackout field guide
 
-[Start the game](../README.md#play-locally) · [Ferry controls](#the-last-ferry) · [Wi-Fi](#play-on-the-same-wi-fi) · [Internet](#invite-friends-over-the-internet) · [Other modes](#night-watch)
+[Play now](https://givtaj.github.io/harbor-blackout/) · [Ferry controls](#the-last-ferry) · [Wi-Fi](#play-on-the-same-wi-fi) · [Internet](#invite-friends-over-the-internet) · [Other modes](#night-watch)
 
 ## The Last Ferry
+
+The browser edition starts a solo game with five locals. One is a hidden traitor. Reloading the page starts over. For multiplayer, [host a private game](../README.md#bring-up-to-three-friends) and send your friends the invitation.
 
 **On your first run**, search the turquoise case beside the boathouse. Press **M**, tap the chart or select the current objective for a walking route. Divide the tunnel, salt warehouse, net maker’s house and open docks between your crew. Use the chart’s radio buttons to call a job, regroup or ask the crew to wait. Radio calls and suspect flags share a three-second cooldown. Use **E** to enter a door or search a case. Tap once and stay put until the action finishes. Walking away cancels it. With three full pockets, choose **Swap** and the item to leave in its place. A friend can collect it.
 
